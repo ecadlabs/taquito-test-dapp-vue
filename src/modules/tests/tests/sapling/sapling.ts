@@ -468,10 +468,15 @@ export async function generateAliceAddress(): Promise<string> {
 
 /** What the RPC returned when it couldn't serve a contract's Sapling state. */
 export interface SaplingStateReadFailure {
+  /** The pool contract address. */
   contract: string;
+  /** The RPC node that answered. */
   rpcUrl: string;
+  /** The HTTP status of the response. */
   status: number;
+  /** The response body, or an empty string when the error had none. */
   body: string;
+  /** The error the RPC client rejected with. */
   cause: unknown;
 }
 
@@ -530,6 +535,11 @@ const httpErrorDetails = (
  * state. A 404 can mean a stale address in network-contracts.json, a contract
  * with several Sapling states, or an RPC route or proxy problem, so it is
  * reported as an unreadable state rather than as an empty pool.
+ *
+ * @param rpcUrl The RPC node to read the pool from
+ * @returns A read adapter whose `getSaplingDiffByContract` rejects a 404 with
+ *   {@link SaplingStateUnavailableError} and passes other errors through
+ *   unchanged
  */
 export function createSaplingRpcAdapter(rpcUrl: string): RpcReadAdapter {
   const rpcClient = new RpcClient(rpcUrl);
