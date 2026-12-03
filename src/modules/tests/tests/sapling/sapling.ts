@@ -536,6 +536,12 @@ const estimateContractCallIfSupported = async (
 /**
  * Shields tez by moving them from a public address to the user's private
  * Sapling address
+ *
+ * @returns The operation hash once it is applied
+ * @throws {@link SaplingOperationNotAppliedError} When it was included but did
+ *   not apply
+ * @throws {@link SaplingOperationStatusUnknownError} When its result couldn't
+ *   be read
  */
 export async function shieldToUser(
   tezos: TezosToolkit,
@@ -593,6 +599,11 @@ export async function shieldToUser(
  *
  * @param onInjected Receives the operation hash as soon as the wallet injects
  *   it, before confirmation starts
+ * @returns The operation hash once it is applied
+ * @throws {@link SaplingOperationNotAppliedError} When it was included but did
+ *   not apply
+ * @throws {@link SaplingOperationStatusUnknownError} When its result couldn't
+ *   be read
  */
 export async function transferToAlice(
   tezos: TezosToolkit,
@@ -897,6 +908,11 @@ const sendSaplingTransfer = async (
  *
  * @param onInjected Receives the operation hash as soon as the wallet injects
  *   it, before confirmation starts
+ * @returns The operation hash once it is applied
+ * @throws {@link SaplingOperationNotAppliedError} When it was included but did
+ *   not apply
+ * @throws {@link SaplingOperationStatusUnknownError} When its result couldn't
+ *   be read
  */
 export async function unshieldToUser(
   tezos: TezosToolkit,

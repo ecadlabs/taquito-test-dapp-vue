@@ -1425,7 +1425,7 @@ The bridge uses Smart Rollup technology to enable cross-layer communication.`,
   sapling: {
     id: "sapling",
     title: "Sapling Transactions",
-    description: `Demonstrates Taquito's Sapling integration: shielding public tez into a private pool, transferring privately between Sapling addresses, unshielding back to a public address, and inspecting decrypted notes using zero-knowledge proofs.`,
+    description: `Demonstrates Taquito's Sapling integration: shielding public tez into a private pool, transferring privately between Sapling addresses, unshielding back to a public address, and inspecting decrypted notes using zero-knowledge proofs. A private transfer can also be built with the Sapling key alone and submitted later from any connected account, which then pays the fee and appears as the public source.`,
     category: "Cryptography & Security",
     icon: EyeOff,
     setup: [
